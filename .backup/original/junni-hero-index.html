@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Kora - Independent Creative Agency</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+	<div class="content-wrapper">
+		<div class="kora-loader" role="status" aria-label="Loading Kora">
+			<div class="kora-loader-bunny">
+				<svg viewBox="-4 -4 128 128" width="128" height="128" aria-hidden="true">
+					<g fill="#c8c3f2" stroke="#c8c3f2" stroke-width="5" stroke-linejoin="round">
+						<ellipse cx="60" cy="31" rx="8.5" ry="24" transform="rotate(26 60 31)"/>
+						<ellipse cx="79" cy="35" rx="8.5" ry="23" transform="rotate(47 79 35)"/>
+						<path d="M17 90C17 59 36 43 60 43s43 16 43 47c0 5-3 8-8 8H25c-5 0-8-3-8-8Z"/>
+						<rect x="39" y="94" width="15" height="13" rx="6.5"/>
+						<rect x="63" y="94" width="15" height="13" rx="6.5"/>
+					</g>
+					<g fill="#000">
+						<ellipse cx="60" cy="31" rx="8.5" ry="24" transform="rotate(26 60 31)"/>
+						<ellipse cx="79" cy="35" rx="8.5" ry="23" transform="rotate(47 79 35)"/>
+						<path d="M17 90C17 59 36 43 60 43s43 16 43 47c0 5-3 8-8 8H25c-5 0-8-3-8-8Z"/>
+						<rect x="39" y="94" width="15" height="13" rx="6.5"/>
+						<rect x="63" y="94" width="15" height="13" rx="6.5"/>
+					</g>
+					<ellipse cx="47" cy="70" rx="4.5" ry="6.5" fill="#c8c3f2"/>
+					<ellipse cx="64" cy="70" rx="4.5" ry="6.5" fill="#c8c3f2"/>
+				</svg>
+			</div>
+			<div class="kora-loader-shadow"></div>
+		</div>
+		<div class="content">
+			<div class="header">
+				<div class="header-logo"><svg viewBox="0 0 260 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kora creative studio"><text x="130" y="61" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="700" font-size="68" letter-spacing="-5">kora</text><text x="130" y="83" text-anchor="middle" fill="#b9bbc6" font-family="Arial, sans-serif" font-size="9" letter-spacing="3">INDEPENDENT CREATIVE STUDIO</text></svg>
+				</div>
+			</div>
+			<div class="section-wrap" data-visible="false">
+				<div class="scroll">
+					<button class="scroll-btn">EXPLORE</button>
+					<div class="scroll-fillCircle"></div>
+					<svg
+						class="scroll-circle"
+						xmlns="http://www.w3.org/2000/svg"
+						width="200"
+						height="200"
+						viewBox="0 0 200 200"
+						fill="none"
+						color="#fff"
+						>
+						<defs>
+							<linearGradient id="spinner-gradient">
+							<stop offset="0%" stop-opacity="0" stop-color="currentColor" />
+							<stop offset="100%" stop-opacity="1" stop-color="currentColor" />
+							</linearGradient>
+						</defs>
+						<circle
+							cx="100"
+							cy="100"
+							r="98"
+							fill="none"
+							stroke="url(#spinner-gradient)"
+							stroke-width="2"
+						/>
+					</svg>
+				</div>
+				<canvas id="canvas"></canvas>
+				<div class="subtitles">
+				</div>
+				<div class="section section1">
+				</div>
+				<div class="section section2">
+				</div>
+				<div class="section section3">
+				</div>
+				<div class="section section4 kora-contact" data-sent="false" inert aria-hidden="true">
+					<div class="kora-contact-panel">
+						<p class="kora-contact-label">CONTACT / KORA</p>
+						<h2 class="kora-contact-title">Let's make<br><em>something rare.</em></h2>
+						<form class="kora-contact-form" novalidate>
+							<div class="kora-contact-row">
+								<label>Name<input name="name" autocomplete="name" required maxlength="120" placeholder="Your name"></label>
+								<label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@company.com"></label>
+							</div>
+							<label>Project<textarea name="message" rows="3" required maxlength="4000" placeholder="Tell us what you're building"></textarea></label>
+							<button class="kora-contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+						</form>
+						<div class="kora-contact-thanks" role="status">
+							<p>Thank you, <span class="kora-contact-thanks-name"></span>.<br>We'll be in touch soon.</p>
+							<button class="kora-contact-reset" type="button">Write another message</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer">
+				<div class="footer-timeline">
+					<button class="footer-timeline-item" type="button" data-section="1" aria-label="Brand strategy"></button>
+					<button class="footer-timeline-item" type="button" data-section="2" aria-label="Digital experiences"></button>
+					<button class="footer-timeline-item" type="button" data-section="3" aria-label="Selected work"></button>
+					<button class="footer-timeline-item" type="button" data-section="4" aria-label="Contact us"></button>
+				</div>
+				<button class="footer-continue" type="button" aria-label="Continue to the page">Continue <span aria-hidden="true">↓</span></button>
+				<div class="footer-copyright">
+					© KORA 2026. INDEPENDENT MINDS. DISTINCTIVE WORK.
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="./js/script.js"></script>
+</body>
+</html>
