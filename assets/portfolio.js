@@ -74,6 +74,20 @@
 		});
 	}
 
+	function pauseScene() {
+		const app = window.mainScene;
+		if (!app || !app.renderer) return;
+		app._pfPaused = true;
+		app.renderer.setAnimationLoop(null);
+	}
+
+	function resumeScene() {
+		const app = window.mainScene;
+		if (!app || !app.renderer || !app._pfPaused) return;
+		app._pfPaused = false;
+		if (typeof app.animate === "function") app.renderer.setAnimationLoop(app.animate.bind(app));
+	}
+
 	function openPortfolio(sectionId = "about", updateHash = true) {
 		window.clearTimeout(closeTimer);
 
@@ -84,6 +98,7 @@
 			if (contentWrapper) contentWrapper.setAttribute("inert", "");
 			if (nav) nav.setAttribute("inert", "");
 			if (fallback) fallback.hidden = true;
+			pauseScene();
 
 			window.requestAnimationFrame(() => {
 				overlay.classList.add("is-open");
@@ -114,6 +129,7 @@
 		doc.body.classList.remove("pf-overlay-open");
 		if (contentWrapper) contentWrapper.removeAttribute("inert");
 		if (nav) nav.removeAttribute("inert");
+		resumeScene();
 
 		const delay = isReduced() ? 0 : 220;
 		closeTimer = window.setTimeout(() => {
@@ -137,6 +153,19 @@
 			openPortfolio(trigger.getAttribute("data-pf-open") || "about");
 		});
 	});
+
+	// Current visiting URL
+	const currentUrl = window.location.href.replace(/#.*$/, "");
+	const shortUrl = window.location.host ? (window.location.host + window.location.pathname).replace(/\/$/, "") : currentUrl;
+	["pf-current-url-side","pf-current-url-text"].forEach((id) => {
+		const el = doc.getElementById(id);
+		if (el) el.textContent = shortUrl || "ettisafxrup.github.io";
+	});
+	["pf-current-url-side","pf-current-url-card"].forEach((id) => {
+		const el = doc.getElementById(id);
+		if (el && el.tagName === "A") el.href = currentUrl;
+	});
+
 
 	/* Close controls */
 	overlay.querySelectorAll("[data-pf-close]").forEach((trigger) => {

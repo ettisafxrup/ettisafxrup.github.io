@@ -18,8 +18,8 @@
 	--pf-radius: 18px;
 	--pf-radius-sm: 12px;
 	--pf-display: "Bebas Neue", "Arial Narrow", Arial, sans-serif;
-	--pf-body: "Noto Sans", Arial, sans-serif;
-	--pf-mono: "Jura", "Noto Sans", monospace;
+	--pf-body: "Space Grotesk", "DM Sans", Arial, sans-serif;
+	--pf-mono: "Jura", "Space Grotesk", monospace;
 	--pf-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
 }
 
@@ -640,24 +640,17 @@ body.pf-overlay-open .pf-menu-btn {
 }
 
 .pf-hero h2 {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 0.12em;
 	margin: 0 0 18px;
-	font-family: var(--pf-display);
-	font-size: clamp(64px, 11vw, 132px);
-	font-weight: 400;
-	letter-spacing: 0.01em;
-	line-height: 0.78;
+	font-family: "Space Grotesk", "DM Sans", Arial, sans-serif;
+	font-size: clamp(56px, 8.2vw, 112px);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	line-height: 0.9;
 	text-transform: uppercase;
+	text-wrap: balance;
 }
 
 .pf-hero h2 span {
-	white-space: nowrap;
-}
-
-.pf-hero h2 .pf-hero-last {
 	color: var(--pf-accent);
 }
 
@@ -1885,4 +1878,99 @@ body.pf-overlay-open .pf-menu-btn {
 	.scroll-circle {
 		animation: none !important;
 	}
+}
+
+/* grouped experience roles */
+.pf-role-list {
+	margin-top: 16px;
+	border-top: 1px solid var(--pf-line);
+}
+.pf-role-item {
+	padding: 16px 0 0;
+	margin-top: 16px;
+	border-top: 1px dashed rgba(235, 208, 174, 0.14);
+}
+.pf-role-item:first-child {
+	margin-top: 0;
+	border-top: 0;
+}
+.pf-role-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+	margin-bottom: 4px;
+}
+.pf-role-head h4 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--pf-text);
+}
+.pf-role-meta {
+	margin: 0 0 10px;
+	color: var(--pf-dim);
+	font-size: 12px;
+}
+.pf-cert-actions { margin-top: 16px; }
+
+.pf-cert-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 140;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+}
+.pf-cert-modal[hidden] { display: none !important; }
+.pf-cert-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(8,8,12,0.72);
+	backdrop-filter: blur(10px);
+}
+.pf-cert-dialog {
+	position: relative;
+	width: min(1100px, 100%);
+	max-height: calc(100vh - 48px);
+	overflow: auto;
+	border: 1px solid var(--pf-line-strong);
+	border-radius: 24px;
+	background: rgba(14, 14, 21, 0.96);
+	box-shadow: var(--pf-shadow);
+}
+.pf-cert-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 24px;
+	border-bottom: 1px solid var(--pf-line);
+}
+.pf-cert-head h2 {
+	margin: 0;
+	font-family: "Space Grotesk", "DM Sans", Arial, sans-serif;
+	font-size: clamp(28px, 4vw, 44px);
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+.pf-cert-frame-wrap { padding: 18px; }
+.pf-cert-frame-wrap iframe {
+	width: 100%;
+	height: min(70vh, 760px);
+	border: 1px solid var(--pf-line);
+	border-radius: 16px;
+	background: #fff;
+}
+.pf-cert-fallback {
+	margin: 12px 4px 4px;
+	color: var(--pf-muted);
+	font-size: 13px;
+}
+.pf-cert-fallback a { color: var(--pf-accent); }
+@media (max-width: 700px) {
+	.pf-role-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+	.pf-cert-modal { padding: 12px; }
+	.pf-cert-head { padding: 18px; }
 }
