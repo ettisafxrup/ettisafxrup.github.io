@@ -19,6 +19,7 @@
 	const menuButton = doc.querySelector(".pf-menu-btn");
 	const mobileMenu = doc.getElementById("pf-mobile-menu");
 	const fallback = doc.getElementById("pf-fallback");
+	const entryPrompt = doc.getElementById("pf-entry-prompt");
 	const toast = doc.querySelector(".pf-toast");
 	const contactForm = doc.querySelector(".kora-contact-form");
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,9 +29,59 @@
 	let lastFocus = null;
 	let closeTimer = 0;
 	let toastTimer = 0;
+	let entryShowTimer = 0;
+	let entryHideTimer = 0;
+	let entryDismissed = false;
 	let scrollTicking = false;
 
 	const isReduced = () => reduceMotion.matches;
+	const isOnIntroSection = () => (doc.body.getAttribute("data-section") || "1") === "1";
+
+	function hideEntryPrompt(permanent = false) {
+		if (permanent) entryDismissed = true;
+		if (!entryPrompt) return;
+		window.clearTimeout(entryShowTimer);
+		window.clearTimeout(entryHideTimer);
+		entryShowTimer = 0;
+		entryHideTimer = 0;
+		entryPrompt.classList.remove("is-visible");
+		if (entryPrompt.hidden) return;
+		const delay = isReduced() ? 0 : 280;
+		entryHideTimer = window.setTimeout(() => {
+			entryHideTimer = 0;
+			entryPrompt.hidden = true;
+		}, delay);
+	}
+
+	function syncEntryPrompt() {
+		if (!entryPrompt) return;
+		const shouldShow =
+			!entryDismissed &&
+			doc.body.dataset.ready === "true" &&
+			overlay.hidden &&
+			isOnIntroSection();
+
+		if (!shouldShow) {
+			if (!overlay.hidden || !isOnIntroSection()) entryDismissed = true;
+			hideEntryPrompt(false);
+			return;
+		}
+
+		if (!entryPrompt.hidden || entryShowTimer) return;
+		const delay = isReduced() ? 0 : 750;
+		entryShowTimer = window.setTimeout(() => {
+			entryShowTimer = 0;
+			if (entryDismissed || doc.body.dataset.ready !== "true" || !overlay.hidden || !isOnIntroSection()) {
+				return;
+			}
+			window.clearTimeout(entryHideTimer);
+			entryHideTimer = 0;
+			entryPrompt.hidden = false;
+			window.requestAnimationFrame(() => {
+				entryPrompt.classList.add("is-visible");
+			});
+		}, delay);
+	}
 
 	function setMenu(open) {
 		if (!mobileMenu || !menuButton) return;
@@ -90,6 +141,7 @@
 
 	function openPortfolio(sectionId = "about", updateHash = true) {
 		window.clearTimeout(closeTimer);
+		hideEntryPrompt(true);
 
 		if (overlay.hidden) {
 			lastFocus = doc.activeElement;
@@ -136,8 +188,11 @@
 			overlay.hidden = true;
 		}, delay);
 
-		if (lastFocus && typeof lastFocus.focus === "function") {
+		if (lastFocus && typeof lastFocus.focus === "function" && lastFocus.offsetParent !== null) {
 			lastFocus.focus({ preventScroll: true });
+		} else {
+			const fallbackFocus = doc.querySelector(".pf-nav-brand");
+			if (fallbackFocus) fallbackFocus.focus({ preventScroll: true });
 		}
 
 		if (window.history.replaceState) {
@@ -377,6 +432,42 @@
 				window.clearInterval(readyCheck);
 			}
 		}, 1000);
+	}
+
+	/* Entry prompt: clear choice between opening the resume or scrolling the 3D view. */
+	if (entryPrompt) {
+		const entryScrollBtn = entryPrompt.querySelector(".pf-entry-scroll");
+		const entryDismissBtn = entryPrompt.querySelector("[data-pf-entry-dismiss]");
+
+		if (entryScrollBtn) {
+			entryScrollBtn.addEventListener("click", () => {
+				hideEntryPrompt(true);
+				const scrollBtn = doc.querySelector(".scroll-btn");
+				if (scrollBtn) {
+					scrollBtn.click();
+				} else if (window.mainScene && typeof window.mainScene.goToSection === "function") {
+					window.mainScene.goToSection(1);
+				}
+			});
+		}
+
+		if (entryDismissBtn) {
+			entryDismissBtn.addEventListener("click", () => {
+				hideEntryPrompt(true);
+			});
+		}
+
+		if (typeof MutationObserver === "function") {
+			const bodyObserver = new MutationObserver(() => {
+				syncEntryPrompt();
+			});
+			bodyObserver.observe(doc.body, {
+				attributes: true,
+				attributeFilter: ["data-ready", "data-section"],
+			});
+		}
+
+		syncEntryPrompt();
 	}
 
 	/* Keep the overlay's scroll behavior in sync with the motion preference. */
